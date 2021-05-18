@@ -24,11 +24,11 @@ _See also [#106](https://github.com/pglombardo/PasswordPusher/issues/106#issueco
 
 You can test it in your browsers' Javascript console by going to the front page of Password Pusher and enter:
 
-    $.post('https://pwpush.com/p.json',{ 'password[payload]': 'mypassword', 'password[expire_after_days]': '2', 'password[expire_after_views]': '10' }, function(data) { alert(data.url_token) } )
+    $.post('https://pwpush.allevi.se/p.json',{ 'password[payload]': 'mypassword', 'password[expire_after_days]': '2', 'password[expire_after_views]': '10' }, function(data) { alert(data.url_token) } )
 
 Or do it via `curl`:
 
-    curl -X POST --data "password[payload]=mypassword&password[expire_after_days]=2&password[expire_after_views]=10" https://pwpush.com/p.json
+    curl -X POST --data "password[payload]=mypassword&password[expire_after_days]=2&password[expire_after_views]=10" https://pwpush.allevi.se/p.json
 
 # Other Endpoints
 
@@ -36,12 +36,12 @@ You can append `.json` to any URL and you will get a JSON response instead of HT
 
 To retrieve a password:
 ```
-curl -X GET https://pwpush.com/p/<ID>.json
+curl -X GET https://pwpush.allevi.se/p/<ID>.json
 ```
 
 Or to destroy a password (regardless of views/expiration) use method DELETE
 ```
-curl -X DELETE https://pwpush.com/p/<ID>.json
+curl -X DELETE https://pwpush.allevi.se/p/<ID>.json
 ```
 
 Note that destroy is only possible if the option was set (`password[deletable_by_viewer]` was set to true) when the password record was created.
@@ -54,7 +54,7 @@ See [this issue](https://github.com/pglombardo/PasswordPusher/issues/94#issuecom
 
 ### Note
 
-The examples above use `https://pwpush.com/p.json`.  If you are running your own version of PasswordPusher, make sure to change this URL to where you have the application hosted.   The default for the development environment is: `http://127.0.0.1:3000/p.json`.
+The examples above use `https://pwpush.allevi.se/p.json`.  If you are running your own version of PasswordPusher, make sure to change this URL to where you have the application hosted.   The default for the development environment is: `http://127.0.0.1:5000/p.json`.
 
 ### See also
 
